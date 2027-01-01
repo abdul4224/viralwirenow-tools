@@ -29,11 +29,19 @@ services, no external APIs**. Every tool runs in the visitor's browser.
   (checked in the Monetag dashboard 2026-12-30; ads.txt does not block
   Monetag). Never invent a publisher line. If Monetag ever issues one,
   add it exactly as given.
-- **Monetag tags are a placeholder** (HTML comment in every page head).
-  Existing zones to preserve exactly: Vignette `12181805`,
-  Tag 1 `12181797`, Tag 2 `12180694`. Paste the exact snippets from the
-  Monetag dashboard before deploy — snippet domains must not be guessed.
-  Push also needs the dashboard-provided `sw.js` at the site root.
+- **Monetag tags are installed** (2027-01-01): the exact existing
+  ViralWireNow zone snippets, verified from the live Blogger theme head,
+  are in every HTML page head, once each — zones `12180694` and
+  `12181797` (`nap5k.com/tag.min.js`) and Vignette `12181805`
+  (`n6wxm.com/vignette.min.js`). No other ad code, no direct link.
+  NOTE: these tags also fire on the GitHub Pages staging URL after
+  upload — that is Hazik's own staging, acceptable, but never click
+  the ads there or anywhere. Local tests must not load the external
+  ad scripts (structural/grep checks only).
+- **`sw.js` still to fetch at launch:** get the push service worker
+  from the Monetag dashboard and place it at the site root; confirm
+  which zone is the Push zone there first. (Current Blogger `/sw.js`
+  404s, so there is nothing to copy from the live site.)
 
 ## Deploy free on Cloudflare Pages (from GitHub)
 
@@ -61,15 +69,21 @@ Do not enable any paid add-on.
 - [ ] Hazik's explicit approval for the domain switch (exact date/time).
 - [ ] Backup: Blogger theme XML + full blog export (Settings → Manage
       blog → Back up content); keep Blogger blog intact as rollback.
-- [ ] URL inventory: export every live Blogger URL (posts, pages,
-      labels) from the sitemap/Search Console; add one 301 per article
-      to `_redirects` (`/YYYY/MM/slug.html → /blog/slug/ 301`) or
-      republish at the identical path. Never bulk-redirect to homepage.
-      Keep redirects ≥ 1 year.
+- [x] URL inventory done 2027-01-01: 60 sitemap articles + Blogger
+      pages/labels are in `_redirects` as explicit 301s (genuine tool
+      match or `/blog/`; see `../redirect-map.md`). Re-check the
+      sitemap right before the switch for any newer articles and add
+      them first. Keep redirects ≥ 1 year. GitHub Pages ignores
+      `_redirects`; production Cloudflare Pages applies it.
 - [ ] Lower DNS TTL (e.g. 300s) a day before the switch.
-- [ ] Paste exact Monetag snippets (zones above) into the head
-      placeholder on every page; add dashboard `sw.js` at root;
-      verify in Monetag dashboard after deploy. Do not click own ads.
+- [x] Exact Monetag snippets installed in every page head
+      (2027-01-01, zones above, once each).
+- [ ] At launch: fetch dashboard `sw.js`, confirm push zone identity
+      there, place `sw.js` at root; verify all zones in Monetag
+      dashboard after deploy. Do not click own ads.
+- [ ] Remove the staging `X-Robots-Tag: noindex` block from
+      `_headers` before the domain switch (it is there only so the
+      staging preview is not indexed).
 - [ ] Confirm Search Console verification survives (keep the DNS TXT
       record / HTML tag if used); submit new `sitemap.xml`; request
       indexing for homepage + top tools; watch Coverage for 2–4 weeks.
