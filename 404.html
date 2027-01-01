@@ -17,6 +17,117 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 
+<script>
+/* GitHub Pages ignores _redirects, so old Blogger URLs that reach this 404 page
+   are redirected client-side. Map mirrors the concrete rules in _redirects
+   (73 rules); wildcard prefixes below cover label/feed deep paths.
+   Genuine 404s fall through and show the page below. */
+(function () {
+  var MAP = {
+"/p/about.html":"/about/",
+"/p/about-us.html":"/about/",
+"/p/contact.html":"/contact/",
+"/p/contact-us.html":"/contact/",
+"/p/privacy-policy.html":"/privacy-policy/",
+"/p/privacy.html":"/privacy-policy/",
+"/p/disclaimer.html":"/disclaimer/",
+"/p/terms-of-service.html":"/terms/",
+"/p/terms.html":"/terms/",
+"/p/editorial-policy.html":"/about/",
+"/p/corrections.html":"/about/",
+"/search":"/tools/",
+"/feeds/posts/default":"/blog/",
+"/2026/12/new-year-money-reset-2027.html":"/tools/emi-loan-calculator/",
+"/2026/12/free-ai-tools-for-students-2026_0892383321.html":"/tools/",
+"/2026/12/blog-post_26.html":"/blog/",
+"/2026/12/ai-in-healthcare-2026.html":"/blog/",
+"/2026/12/blog-post_29.html":"/tools/percentage-calculator/",
+"/2026/12/spot-phishing-email-red-flags.html":"/tools/password-generator/",
+"/2026/12/how-streaming-services-make-money.html":"/blog/",
+"/2026/12/phone-battery-health-guide.html":"/blog/",
+"/2026/12/how-much-sleep-adults-need.html":"/blog/",
+"/2026/12/blog-post_25.html":"/blog/",
+"/2026/12/how-sports-leagues-make-money.html":"/blog/",
+"/2026/12/chatgpt-vs-claude-vs-gemini-2026.html":"/blog/",
+"/2026/12/ai-agents-at-work-2026.html":"/blog/",
+"/2026/12/passkeys-explained-setup-guide.html":"/tools/password-generator/",
+"/2026/12/glp-1-weight-loss-drugs-explained.html":"/blog/",
+"/2026/12/how-to-check-ai-image-real.html":"/blog/",
+"/2026/12/abbvie-raynovent-obesity-drug-ray1225.html":"/blog/",
+"/2026/12/google-ai-search-fewer-clicks-websites.html":"/blog/",
+"/2026/12/nike-ends-kevin-durant-lifetime-contract.html":"/blog/",
+"/2026/12/claude-opus-5-6-sonnet-5-6-launch.html":"/blog/",
+"/2026/12/tmrw-sports-1-2-billion-valuation.html":"/blog/",
+"/2026/12/blog-post.html":"/blog/",
+"/2026/12/anthropic-claude-pretraining-research-block.html":"/blog/",
+"/2026/12/gemini-helium-gpt-live-1-2-ai-launches.html":"/blog/",
+"/2026/11/claude-fable-5-2-mythos-ai-models.html":"/blog/",
+"/2026/11/auckland-weather-today-november-4-2026.html":"/blog/",
+"/2026/11/realme-17t-5g-design-leak.html":"/blog/",
+"/2026/11/midterm-elections-2026-what-time-do-polls-close-today.html":"/blog/",
+"/2026/11/spider-man-movies-download-in-hindi.html":"/blog/",
+"/2026/11/avengers-doomsday-download-in-hindi.html":"/blog/",
+"/2026/11/openai-adnoc-g42-ai-partnership-uae.html":"/blog/",
+"/2026/11/rare-barreleye-fish-transparent-head-4k-footage.html":"/blog/",
+"/2026/10/michael-jai-white-net-worth.html":"/blog/",
+"/2026/10/how-to-summarize-pdf-with-ai.html":"/tools/word-counter/",
+"/2026/10/ai-technology-news.html":"/blog/",
+"/2026/10/raye-royal-albert-hall-show.html":"/blog/",
+"/2026/10/san-jose-sharks-team-guide.html":"/blog/",
+"/2026/10/atletico-man-utd-match-analysis.html":"/blog/",
+"/2026/10/rj-mitte-career-legacy.html":"/blog/",
+"/2026/10/gemini-ai-beginners-guide.html":"/blog/",
+"/2026/10/ai-checker-writing-guide.html":"/tools/word-counter/",
+"/2026/10/ai-artificial-intelligence-guide.html":"/blog/",
+"/2026/10/ai-detector-writing-check-guide.html":"/tools/word-counter/",
+"/2026/10/como-roma-italian-football-guide.html":"/blog/",
+"/2026/10/liverpool-fc-club-history-guide.html":"/blog/",
+"/2026/10/southampton-vs-portsmouth-what-makes.html":"/blog/",
+"/2026/10/motherwell-vs-celtic-what-fans-should.html":"/blog/",
+"/2026/10/america-vs-monterrey-score-and-report.html":"/blog/",
+"/2026/10/man-utd-vs-spurs-late-solanke-equaliser.html":"/blog/",
+"/2026/10/premier-league-and-manchester-city.html":"/blog/",
+"/2026/10/prince-harry-was-jeered-at-leicester.html":"/blog/",
+"/2026/10/harry-kane-career-records-and-their.html":"/blog/",
+"/2026/10/arsenal-vs-leeds-match-preview-kick-off.html":"/blog/",
+"/2026/10/staff-deployment-and-target-setting-for.html":"/blog/",
+"/2026/10/the-new-moon-appearing-on-saturday.html":"/blog/",
+"/2026/10/pakistan-takes-1-0-lead-against-sri.html":"/blog/",
+"/2026/10/anne-carson-wins-2026-nobel-prize-in.html":"/blog/",
+"/2026/10/nvidia-eyes-intels-packaging-for-2028.html":"/blog/",
+"/2026/10/indian-rupee-depreciates-further.html":"/blog/",
+"/2026/10/oil-prices-rise-due-to-supply.html":"/blog/"
+  };
+  var PREFIXES = [["/search/label/", "/blog/"], ["/feeds/posts/default/", "/blog/"]];
+  var path = location.pathname || "/";
+  try { path = decodeURIComponent(path); } catch (e) {}
+  path = path.toLowerCase();
+  // Normalise trailing slash and .html variants.
+  var candidates = [];
+  function add(p) { if (p && candidates.indexOf(p) === -1) candidates.push(p); }
+  add(path);
+  if (path.length > 1 && path.endsWith("/")) add(path.slice(0, -1));
+  var trimmed = path.replace(/\/+$/, "");
+  add(trimmed);
+  add(trimmed + ".html");
+  if (trimmed.endsWith(".html")) add(trimmed.slice(0, -5));
+  if (trimmed.endsWith("/index.html")) add(trimmed.slice(0, -10) || "/");
+  if (trimmed.endsWith("/index")) add(trimmed.slice(0, -6) || "/");
+  for (var i = 0; i < candidates.length; i++) {
+    if (Object.prototype.hasOwnProperty.call(MAP, candidates[i])) {
+      location.replace(MAP[candidates[i]]);
+      return;
+    }
+  }
+  var norm = trimmed + "/";
+  for (var j = 0; j < PREFIXES.length; j++) {
+    if (norm.indexOf(PREFIXES[j][0]) === 0) {
+      location.replace(PREFIXES[j][1]);
+      return;
+    }
+  }
+})();
+</script>
 <script>(function(s){s.dataset.zone='12180694';s.src='https://nap5k.com/tag.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));</script>
 <script>(function(s){s.dataset.zone='12181797';s.src='https://nap5k.com/tag.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));</script>
 <script>(function(s){s.dataset.zone='12181805';s.src='https://n6wxm.com/vignette.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));</script>
