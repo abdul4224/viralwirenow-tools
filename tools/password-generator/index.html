@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b5563">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08111d">
+<title>Strong Password Generator — Random &amp; Passphrase | ViralWireNow</title>
+<meta name="description" content="Generate strong random passwords and memorable passphrases locally in your browser using cryptographic randomness. No password is ever sent or stored.">
+<link rel="canonical" href="https://www.viralwirenow.com/tools/password-generator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strong Password Generator — Random &amp; Passphrase">
+<meta property="og:description" content="Generate strong random passwords and memorable passphrases locally in your browser using cryptographic randomness. No password is ever sent or stored.">
+<meta property="og:url" content="https://www.viralwirenow.com/tools/password-generator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Password Generator", "url": "https://www.viralwirenow.com/tools/password-generator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generate strong random passwords and memorable passphrases locally in your browser using cryptographic randomness. No password is ever sent or stored."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.viralwirenow.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.viralwirenow.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Password Generator", "item": "https://www.viralwirenow.com/tools/password-generator/"}]}]</script>
+<!-- ============================================================
+  MONETAG PLACEHOLDER — paste the exact tag snippets from the
+  Monetag dashboard for www.viralwirenow.com here before deploy.
+  Existing zones to preserve exactly (do not change IDs):
+    Vignette zone: 12181805
+    Tag 1 zone:    12181797
+    Tag 2 zone:    12180694
+  Exact snippet domains/format must come from the dashboard —
+  they are intentionally NOT invented here. Push also needs the
+  dashboard-provided sw.js at the site root.
+  ============================================================ -->
+</head><body data-tool="password">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<div><a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 14L20 5"/></svg></span>Viral<span>Wire</span>Now</a>
+<div class="tagline">Free online tools &amp; calculators — fast, private, no sign-up</div></div>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a><a href="/tools/">All Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Password Generator</nav>
+<h1>Password Generator</h1><p>Create a strong, unique password for every account. Generation uses your device&#x27;s cryptographic random source — nothing is transmitted or saved.</p>
+<div class="tool-shell"><label for="length">Length: <output id="lengthOut">16</output> characters</label>
+<input type="range" id="length" min="8" max="64" value="16">
+<div class="checks">
+<label><input type="checkbox" id="optLower" checked> Lowercase a–z</label>
+<label><input type="checkbox" id="optUpper" checked> Uppercase A–Z</label>
+<label><input type="checkbox" id="optDigits" checked> Numbers 2–9</label>
+<label><input type="checkbox" id="optSymbols" checked> Symbols !@#$</label></div>
+<label for="output">Generated password</label><input type="text" id="output" readonly autocomplete="off">
+<div class="meter" aria-hidden="true"><div id="strengthBar"></div></div>
+<p class="note" id="strengthText"></p>
+<div class="btnrow"><button class="btn" id="genBtn" type="button">Generate new</button>
+<button class="btn secondary" id="copyBtn" data-copy="output" type="button">Copy</button></div>
+<h2>Memorable passphrase</h2>
+<label for="words">Number of words</label><input type="number" id="words" value="4" min="3" max="8">
+<div class="btnrow"><button class="btn secondary" id="phraseBtn" type="button">Generate passphrase</button></div></div>
+<section class="block"><h2>How to use</h2><ol><li>Choose length and character types — longer beats complicated.</li><li>Press Generate new until you like one, then Copy.</li><li>Save it in a password manager; never reuse it on another site.</li></ol></section>
+<section class="block"><h2>Formula &amp; method</h2><p>Strength is estimated as entropy bits = length × log₂(character pool size). A 16-character password from ~70 characters has about 98 bits — far beyond brute-force reach. Ambiguous characters (0/O, 1/l/I) are excluded to avoid typing mistakes.</p>
+<h3>Worked example</h3><p>A 12-character password with all character types ≈ 74 bits. Adding 4 more characters (16 total) raises it to ≈ 98 bits — each extra character multiplies cracking time by the pool size.</p>
+<h3>Limits — read before you rely on it</h3><p>Entropy estimates assume truly random generation, which this tool provides via crypto.getRandomValues. A strong password reused across sites is still weak — uniqueness and two-factor authentication matter as much as length.</p></section>
+<section class="block"><h2>Frequently asked questions</h2><details class="faq"><summary>Is it safe to generate passwords online?</summary><p>Only if generation is local, as here: the password is created in your browser and never sent to a server. Avoid sites that generate on their server.</p></details>
+<details class="faq"><summary>How long should my password be?</summary><p>At least 12 characters for important accounts, 16+ where allowed. Length is the cheapest strength.</p></details>
+<details class="faq"><summary>Password or passphrase?</summary><p>Passphrases (4+ random words) are easier to type and remember; random passwords suit password-manager autofill. Both are strong when generated randomly.</p></details></section>
+<section class="block"><h2>Related tools</h2><div class="related"><a class="card" data-tool-card data-cat="Generators" data-search="qr code generator generators qr code generator, wifi qr code, free qr code no expiry, vcard qr code, static qr" href="/tools/qr-code-generator/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M13.5 13.5h3v3h-3zM20.5 16.5v4h-4"/></svg></div><h3>QR Code Generator</h3>
+<p>Make a QR code that never expires: the data is encoded directly in the pattern, with no redirect service in between that can start charging later.</p><span class="cat">Generators</span></a>
+<a class="card" data-tool-card data-cat="Text Tools" data-search="case converter text tools case converter, title case converter, uppercase to lowercase, camelcase converter, snake case" href="/tools/case-converter/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 19 4.5-12L13 19M5.8 14.5h5.4"/><path d="M15.5 19v-4.2c0-1.5 1.1-2.6 2.6-2.6s2.4 1 2.4 2.4V19M20.5 15.2c-.5-.6-1.3-1-2.2-1"/></svg></div><h3>Case Converter</h3>
+<p>Fix capitalisation in one click — headings to Title Case, code names to camelCase or snake_case, shouting text back to Sentence case.</p><span class="cat">Text Tools</span></a>
+<a class="card" data-tool-card data-cat="Text Tools" data-search="word counter text tools word counter, character counter, count words online, reading time calculator, keyword density" href="/tools/word-counter/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div><h3>Word Counter</h3>
+<p>Paste or type your text and get live counts — words, characters, sentences, reading time and your most-used words.</p><span class="cat">Text Tools</span></a></div></section>
+</div></main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>ViralWireNow Tools</h4><p class="note">Free micro-tools that run entirely in your browser. No uploads, no accounts, no waiting.</p></div>
+<div><h4>Popular tools</h4><ul><li><a href="/tools/compress-image-to-kb/">Compress Image to Target KB</a></li>
+<li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+<li><a href="/tools/marks-percentage-calculator/">Marks Percentage Calculator</a></li>
+<li><a href="/tools/age-calculator/">Age Calculator</a></li>
+<li><a href="/tools/days-between-dates-calculator/">Days Between Dates Calculator</a></li>
+<li><a href="/tools/percentage-calculator/">Percentage Calculator</a></li></ul></div>
+<div><h4>More tools</h4><ul><li><a href="/tools/word-counter/">Word Counter</a></li>
+<li><a href="/tools/case-converter/">Case Converter</a></li>
+<li><a href="/tools/password-generator/">Password Generator</a></li>
+<li><a href="/tools/qr-code-generator/">QR Code Generator</a></li>
+<li><a href="/tools/emi-loan-calculator/">EMI / Loan Calculator</a></li>
+<li><a href="/tools/number-to-words-converter/">Number to Words Converter</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/disclaimer/">Disclaimer</a></li>
+<li><a href="/terms/">Terms of Service</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+</div><p class="copy">© 2027 ViralWireNow. Tools are provided free for personal and educational use; results are estimates — verify important figures independently.</p>
+</div></footer>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
