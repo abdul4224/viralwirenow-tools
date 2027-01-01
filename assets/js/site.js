@@ -5,8 +5,37 @@
   function $(id) { return document.getElementById(id); }
   function val(id) { var el = $(id); return el ? el.value.trim() : ""; }
   function num(id) { var v = parseFloat(val(id)); return isFinite(v) ? v : NaN; }
-  function show(id, html) { var el = $(id); if (el) { el.innerHTML = html; el.classList.add("show"); } }
-  function err(id, msg) { var el = $(id); if (el) { el.textContent = msg || ""; el.classList.toggle("show", !!msg); } }
+  // Result/error pairs: result <-> err, result2 <-> err2. Showing one always
+  // hides and clears the other, so a stale result never sits under an error
+  // (and a stale error never sits above a fresh result) on any tool.
+  function pairedId(id) {
+    return id === "result2" ? "err2" : id === "err2" ? "result2" :
+      id === "result" ? "err" : id === "err" ? "result" : null;
+  }
+  function hideResult(id) {
+    var el = $(id); if (!el) return;
+    el.classList.remove("show");
+    var holder = el.querySelector ? el.querySelector("#qrHolder") : null;
+    if (holder) { // QR result has fixed inner structure — clear contents, keep it
+      holder.innerHTML = "";
+      var payload = $("payloadOut"); if (payload) payload.textContent = "";
+    } else el.innerHTML = "";
+    // Number-to-words also mirrors its result into a readonly output field.
+    if (document.body.getAttribute("data-tool") === "number-words") {
+      var out = $("output"); if (out) out.value = "";
+    }
+  }
+  function show(id, html) {
+    var el = $(id); if (!el) return;
+    var errId = pairedId(id);
+    if (errId) err(errId, "");
+    el.innerHTML = html; el.classList.add("show");
+  }
+  function err(id, msg) {
+    var el = $(id); if (!el) return;
+    el.textContent = msg || ""; el.classList.toggle("show", !!msg);
+    if (msg) { var resId = pairedId(id); if (resId) hideResult(resId); }
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function copyBtn(textId) {
@@ -88,7 +117,9 @@
   }
 
   if (tool === "age") {
-    var today = new Date().toISOString().slice(0, 10);
+    var now = new Date(); // local date — toISOString() is UTC and can be a day behind
+    var today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) +
+      "-" + ("0" + now.getDate()).slice(-2);
     if ($("onDate") && !$("onDate").value) $("onDate").value = today;
     $("calcBtn").addEventListener("click", function () {
       err("err", "");
@@ -228,8 +259,10 @@
         email: val("vcEmail"), org: val("vcOrg"), url: val("vcUrl") });
       else payload = val("qrText");
       if (!payload || (typeSel.value === "wifi" && !val("ssid")) ||
-          (typeSel.value === "vcard" && !val("vcName")))
+          (typeSel.value === "vcard" && !val("vcName"))) {
+        lastCanvas = null; // don't let Download serve the previous QR
         return err("err", "Fill in the required fields first.");
+      }
       try {
         var qr = window.qrcode(0, "M"); qr.addData(payload); qr.make();
         var count = qr.getModuleCount(), size = parseInt(val("qrSize"), 10) || 512;
@@ -242,12 +275,14 @@
         for (var r = 0; r < count; r++) for (var c = 0; c < count; c++)
           if (qr.isDark(r, c)) ctx.fillRect((c + 4) * scale, (r + 4) * scale, scale, scale);
         lastCanvas = canvas;
+        err("err", "");
         var holder = $("qrHolder"); holder.innerHTML = ""; canvas.className = "qr";
         canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Generated QR code");
         holder.appendChild(canvas);
         $("result").classList.add("show");
         $("payloadOut").textContent = payload;
-      } catch (e) { err("err", "That content is too long for one QR code. Shorten it and try again."); }
+      } catch (e) { lastCanvas = null;
+        err("err", "That content is too long for one QR code. Shorten it and try again."); }
     });
     $("dlBtn").addEventListener("click", function () {
       if (!lastCanvas) return;
@@ -263,7 +298,8 @@
     });
     function loadFile(file) {
       if (!file || !/^image\//.test(file.type)) return err("err", "Choose an image file (JPG, PNG or WebP).");
-      err("err", ""); fileName = file.name.replace(/\.[^.]+$/, "") || "image";
+      err("err", ""); hideResult("result"); // previous compression is stale for a new image
+      fileName = file.name.replace(/\.[^.]+$/, "") || "image";
       var url = URL.createObjectURL(file), image = new Image();
       image.onload = function () { img = image;
         $("origInfo").textContent = "Original: " + image.naturalWidth + "×" + image.naturalHeight +

@@ -41,6 +41,12 @@
 
   /* ---------- Age / dates ---------- */
   function parseDate(s) { var d = new Date(s + "T00:00:00"); return isNaN(d) ? null : d; }
+  // Format from local components — toISOString() converts to UTC and shifts
+  // the date back a day in timezones ahead of UTC (e.g. PKT).
+  function formatLocalDate(d) {
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
   function ageCalc(dobStr, onStr) {
     var dob = parseDate(dobStr), on = onStr ? parseDate(onStr) : new Date();
     if (!dob || !on || dob > on) return null;
@@ -51,7 +57,7 @@
     var next = new Date(on.getFullYear(), dob.getMonth(), dob.getDate());
     if (next <= on) next = new Date(on.getFullYear() + 1, dob.getMonth(), dob.getDate());
     return { years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m,
-      totalWeeks: Math.floor(totalDays / 7), nextBirthday: next.toISOString().slice(0, 10),
+      totalWeeks: Math.floor(totalDays / 7), nextBirthday: formatLocalDate(next),
       daysToBirthday: Math.ceil((next - on) / 86400000), turningAge: next.getFullYear() - dob.getFullYear(),
       dayOfWeek: dob.toLocaleDateString("en-US", { weekday: "long" }) };
   }
