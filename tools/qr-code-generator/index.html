@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b5563">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08111d">
+<title>Free QR Code Generator — Static, Never Expires | ViralWireNow</title>
+<meta name="description" content="Create free static QR codes for links, WiFi, contact cards and text. No sign-up, no expiry, no tracking — download PNG. Generated locally in your browser.">
+<link rel="canonical" href="https://www.viralwirenow.com/tools/qr-code-generator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Code Generator — Static, Never Expires">
+<meta property="og:description" content="Create free static QR codes for links, WiFi, contact cards and text. No sign-up, no expiry, no tracking — download PNG. Generated locally in your browser.">
+<meta property="og:url" content="https://www.viralwirenow.com/tools/qr-code-generator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Generator", "url": "https://www.viralwirenow.com/tools/qr-code-generator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Create free static QR codes for links, WiFi, contact cards and text. No sign-up, no expiry, no tracking \u2014 download PNG. Generated locally in your browser."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.viralwirenow.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.viralwirenow.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "QR Code Generator", "item": "https://www.viralwirenow.com/tools/qr-code-generator/"}]}]</script>
+<!-- ============================================================
+  MONETAG PLACEHOLDER — paste the exact tag snippets from the
+  Monetag dashboard for www.viralwirenow.com here before deploy.
+  Existing zones to preserve exactly (do not change IDs):
+    Vignette zone: 12181805
+    Tag 1 zone:    12181797
+    Tag 2 zone:    12180694
+  Exact snippet domains/format must come from the dashboard —
+  they are intentionally NOT invented here. Push also needs the
+  dashboard-provided sw.js at the site root.
+  ============================================================ -->
+</head><body data-tool="qr">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<div><a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 14L20 5"/></svg></span>Viral<span>Wire</span>Now</a>
+<div class="tagline">Free online tools &amp; calculators — fast, private, no sign-up</div></div>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a><a href="/tools/">All Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › QR Code Generator</nav>
+<h1>QR Code Generator</h1><p>Make a QR code that never expires: the data is encoded directly in the pattern, with no redirect service in between that can start charging later.</p>
+<div class="tool-shell"><label for="qrType">QR code type</label><select id="qrType">
+<option value="url">Website link (URL)</option><option value="wifi">WiFi network</option>
+<option value="vcard">Contact card (vCard)</option><option value="text">Plain text</option></select>
+<div id="fields-url"><label for="qrUrl">Website URL</label><input type="text" id="qrUrl" placeholder="https://example.com"></div>
+<div id="fields-wifi" style="display:none"><div class="row">
+<div><label for="ssid">Network name (SSID)</label><input type="text" id="ssid"></div>
+<div><label for="wifiPass">WiFi password</label><input type="text" id="wifiPass" autocomplete="off"></div></div>
+<div class="row"><div><label for="wifiSec">Security</label><select id="wifiSec">
+<option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP (old)</option><option value="nopass">No password</option></select></div>
+<div class="checks"><label><input type="checkbox" id="wifiHidden"> Hidden network</label></div></div></div>
+<div id="fields-vcard" style="display:none"><div class="row">
+<div><label for="vcName">Full name</label><input type="text" id="vcName"></div>
+<div><label for="vcPhone">Phone</label><input type="text" id="vcPhone"></div></div>
+<div class="row"><div><label for="vcEmail">Email</label><input type="text" id="vcEmail"></div>
+<div><label for="vcOrg">Company / organisation</label><input type="text" id="vcOrg"></div></div>
+<label for="vcUrl">Website</label><input type="text" id="vcUrl"></div>
+<div id="fields-text" style="display:none"><label for="qrText">Text</label><textarea id="qrText"></textarea></div>
+<label for="qrSize">Image size (px)</label><select id="qrSize">
+<option value="256">256</option><option value="512" selected>512</option><option value="1024">1024 (print)</option></select>
+<div class="btnrow"><button class="btn" id="genBtn" type="button">Generate QR code</button>
+<button class="btn secondary" id="dlBtn" type="button">Download PNG</button></div>
+<p class="error" id="err" role="alert"></p>
+<div class="result" id="result"><div id="qrHolder"></div>
+<p class="note">Encoded content: <code id="payloadOut"></code></p></div></div>
+<section class="block"><h2>How to use</h2><ol><li>Choose the type: link, WiFi, contact card or text.</li><li>Fill in the fields and press Generate.</li><li>Download the PNG and print or share it — it works forever.</li></ol></section>
+<section class="block"><h2>Formula &amp; method</h2><p>Static QR codes store the actual data (URL, WiFi credentials in the standard WIFI: format, or vCard text) in the black-and-white pattern with medium error correction, so they scan even if slightly damaged. Dynamic QR services instead encode their own redirect link, which is how they expire or charge later.</p>
+<h3>Worked example</h3><p>A WiFi QR for network &#x27;HomeNet&#x27; encodes WIFI:T:WPA;S:HomeNet;P:yourpassword;; — guests scan and join without typing. Print it for your shop counter or guest room.</p>
+<h3>Limits — read before you rely on it</h3><p>Static codes cannot be edited or tracked after printing — if the link changes, print a new code. Very long text makes dense codes that scan poorly; keep content short and test with your phone before printing many copies.</p></section>
+<section class="block"><h2>Frequently asked questions</h2><details class="faq"><summary>Will this QR code expire?</summary><p>No. It is static: the data lives in the pattern itself, with no account or redirect that can be switched off.</p></details>
+<details class="faq"><summary>Is my WiFi password sent anywhere?</summary><p>No — the code is generated in your browser. But anyone who scans the printed code can read the password, so share it only where appropriate.</p></details>
+<details class="faq"><summary>What size should I print?</summary><p>At least 2×2 cm for close scanning; bigger for posters. The 1024px download stays sharp in print.</p></details></section>
+<section class="block"><h2>Related tools</h2><div class="related"><a class="card" data-tool-card data-cat="Security" data-search="password generator security password generator, strong password, random password generator, passphrase generator, secure password" href="/tools/password-generator/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6"/></svg></div><h3>Password Generator</h3>
+<p>Create a strong, unique password for every account.</p><span class="cat">Security</span></a>
+<a class="card" data-tool-card data-cat="Image Tools" data-search="compress image to target kb image tools compress image to 100kb, reduce image size in kb, photo size reducer, compress jpg online" href="/tools/compress-image-to-kb/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg></div><h3>Compress Image to Target KB</h3>
+<p>Shrink a photo to an exact file size — 100KB for job forms, 50KB for exam portals, 20KB for strict uploads — without uploading it anywhere.</p><span class="cat">Image Tools</span></a>
+<a class="card" data-tool-card data-cat="Text Tools" data-search="word counter text tools word counter, character counter, count words online, reading time calculator, keyword density" href="/tools/word-counter/">
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div><h3>Word Counter</h3>
+<p>Paste or type your text and get live counts — words, characters, sentences, reading time and your most-used words.</p><span class="cat">Text Tools</span></a></div></section>
+</div></main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>ViralWireNow Tools</h4><p class="note">Free micro-tools that run entirely in your browser. No uploads, no accounts, no waiting.</p></div>
+<div><h4>Popular tools</h4><ul><li><a href="/tools/compress-image-to-kb/">Compress Image to Target KB</a></li>
+<li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+<li><a href="/tools/marks-percentage-calculator/">Marks Percentage Calculator</a></li>
+<li><a href="/tools/age-calculator/">Age Calculator</a></li>
+<li><a href="/tools/days-between-dates-calculator/">Days Between Dates Calculator</a></li>
+<li><a href="/tools/percentage-calculator/">Percentage Calculator</a></li></ul></div>
+<div><h4>More tools</h4><ul><li><a href="/tools/word-counter/">Word Counter</a></li>
+<li><a href="/tools/case-converter/">Case Converter</a></li>
+<li><a href="/tools/password-generator/">Password Generator</a></li>
+<li><a href="/tools/qr-code-generator/">QR Code Generator</a></li>
+<li><a href="/tools/emi-loan-calculator/">EMI / Loan Calculator</a></li>
+<li><a href="/tools/number-to-words-converter/">Number to Words Converter</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/disclaimer/">Disclaimer</a></li>
+<li><a href="/terms/">Terms of Service</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+</div><p class="copy">© 2027 ViralWireNow. Tools are provided free for personal and educational use; results are estimates — verify important figures independently.</p>
+</div></footer>
+<script src="/assets/js/qrcode.js" defer></script><script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
