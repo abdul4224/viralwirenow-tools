@@ -1,0 +1,18 @@
+# ViralWireNow migration redirects (Cloudflare Pages format: from to status)
+# IMPORTANT: exact old Blogger article URL inventory must be added here at
+# migration time — one 301 per article to /blog/<slug>/ (or keep the exact
+# /YYYY/MM/slug.html path if the article is republished at the same path).
+# Never bulk-redirect articles to the homepage. Keep redirects >= 1 year.
+#
+# Template examples (uncomment/replace with the real inventory):
+# /2026/12/example-article.html  /blog/example-article/  301
+# /p/about-us.html               /about/                 301
+# /p/contact-us.html             /contact/               301
+# /p/privacy-policy.html         /privacy-policy/        301
+# /p/disclaimer.html             /disclaimer/            301
+
+# Blogger label/category pages -> blog hub
+/search/label/*  /blog/  301
+/search          /tools/ 301
+
+# Trailing-slash canonicalisation is handled by Cloudflare Pages automatically.
